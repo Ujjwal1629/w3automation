@@ -214,6 +214,9 @@ const GetCertificate = () => {
               <option value="AI AND ML TESTING MASTERY">
                 AI and ML Testing Mastery
               </option>
+              <option value="PYTHON FOR QA">
+                Python for QA - 5 Day Free Session
+              </option>
             </select>
           </div>
 

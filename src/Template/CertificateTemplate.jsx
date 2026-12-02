@@ -10,6 +10,9 @@ const CertificateTemplate = ({
   issuedDate = 'N/A',
   certificateNumber = 'N/A',
 }) => {
+  // Free sessions get a participation certificate instead of course completion
+  const isFreeSession = courseName === 'PYTHON FOR QA';
+
   // date formatting function
   const formatDate = (dateString) => {
     if (dateString === 'N/A') return dateString;
@@ -67,7 +70,11 @@ const CertificateTemplate = ({
 
         {/* Header Section */}
         <div className="header">
-          <h1 className="title">Certificate of Completion</h1>
+          <h1 className="title">
+            {isFreeSession
+              ? 'Certificate of Participation'
+              : 'Certificate of Completion'}
+          </h1>
           <div className="underline" />
         </div>
 
@@ -75,7 +82,11 @@ const CertificateTemplate = ({
         <div className="content">
           <p className="subtitle">This is to certify that</p>
           <h2 className="name">{name}</h2>
-          <p className="subtitle">has successfully completed the course</p>
+          <p className="subtitle">
+            {isFreeSession
+              ? 'has successfully attended the 5-Day Free Session on'
+              : 'has successfully completed the course'}
+          </p>
           <h3 className="course">{courseName}</h3>
           <p className="subtitle">Completed on</p>
           <p className="completion-date">{formatDate(completionDate)}</p>
