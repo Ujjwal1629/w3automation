@@ -6,6 +6,7 @@ import imgSignature from '../assets/sig-edit.png';
 const CertificateTemplate = ({
   name = 'Unknown',
   courseName = 'SELENIUM WITH JAVA AND DEVOPS',
+  startDate = 'N/A',
   completionDate = 'N/A',
   issuedDate = 'N/A',
   certificateNumber = 'N/A',
@@ -22,6 +23,16 @@ const CertificateTemplate = ({
       year: 'numeric',
       month: 'long',
       day: 'numeric',
+    });
+  };
+
+  // DD Month YYYY, e.g. 02 December 2026
+  const formatDateDMY = (dateString) => {
+    if (!dateString || dateString === 'N/A') return 'N/A';
+    return new Date(dateString).toLocaleDateString('en-GB', {
+      day: '2-digit',
+      month: 'long',
+      year: 'numeric',
     });
   };
 
@@ -79,18 +90,26 @@ const CertificateTemplate = ({
         </div>
 
         {/* Main Content */}
-        <div className="content">
-          <p className="subtitle">This is to certify that</p>
-          <h2 className="name">{name}</h2>
-          <p className="subtitle">
-            {isFreeSession
-              ? 'has successfully attended the 5-Day Free Session on'
-              : 'has successfully completed the course'}
-          </p>
-          <h3 className="course">{courseName}</h3>
-          <p className="subtitle">Completed on</p>
-          <p className="completion-date">{formatDate(completionDate)}</p>
-        </div>
+        {isFreeSession ? (
+          <div className="content">
+            <p className="subtitle">This is to certify that</p>
+            <h2 className="name">{name}</h2>
+            <p className="subtitle" style={{ maxWidth: '680px' }}>
+              has attended the Python Live Sessions conducted by Journey to
+              Automation from {formatDateDMY(startDate)} to{' '}
+              {formatDateDMY(completionDate)}.
+            </p>
+          </div>
+        ) : (
+          <div className="content">
+            <p className="subtitle">This is to certify that</p>
+            <h2 className="name">{name}</h2>
+            <p className="subtitle">has successfully completed the course</p>
+            <h3 className="course">{courseName}</h3>
+            <p className="subtitle">Completed on</p>
+            <p className="completion-date">{formatDate(completionDate)}</p>
+          </div>
+        )}
 
         {/* Footer with Signature */}
         <div className="footer">
@@ -103,11 +122,19 @@ const CertificateTemplate = ({
             />
             <div className="sig-line" />
             <div className="signature">Hemant Gandhi</div>
-            <div className="sig-title">AI & Test Automation Trainer</div>
+            <div className="sig-title">
+              {isFreeSession
+                ? 'Instructor, Journey to Automation'
+                : 'AI & Test Automation Trainer'}
+            </div>
           </div>
           <div className="cert-details">
             <p>Certificate No: {certificateNumber}</p>
-            <p>Issued On: {issuedDate}</p>
+            {isFreeSession ? (
+              <p>Date: {formatDateDMY(issuedDate)}</p>
+            ) : (
+              <p>Issued On: {issuedDate}</p>
+            )}
           </div>
         </div>
       </div>

@@ -31,6 +31,7 @@ const GetCertificate = () => {
   const [formData, setFormData] = useState({
     name: '',
     courseName: 'SELENIUM WITH JAVA AND DEVOPS',
+    startDate: '',
     completionDate: '',
     issuedDate: '',
     certificateNumber: generateCertificateNumber(currentSequence),
@@ -48,13 +49,21 @@ const GetCertificate = () => {
     }));
   };
 
+  const isFreeSession = formData.courseName === 'PYTHON FOR QA';
+
   const validateForm = () => {
     if (!formData.name.trim()) {
       setError('Please enter participant name');
       return false;
     }
+    if (isFreeSession && !formData.startDate) {
+      setError('Please select start date');
+      return false;
+    }
     if (!formData.completionDate) {
-      setError('Please select completion date');
+      setError(
+        isFreeSession ? 'Please select end date' : 'Please select completion date'
+      );
       return false;
     }
     if (!formData.courseName) {
@@ -220,11 +229,28 @@ const GetCertificate = () => {
             </select>
           </div>
 
+          {isFreeSession && (
+            <div className="input-group">
+              <label htmlFor="startDate">
+                <FiCalendar className="input-icon" />
+                Start Date
+              </label>
+              <input
+                type="date"
+                id="startDate"
+                name="startDate"
+                value={formData.startDate}
+                onChange={handleChange}
+                required
+              />
+            </div>
+          )}
+
           <div className="input-row">
             <div className="input-group">
               <label htmlFor="completionDate">
                 <FiCalendar className="input-icon" />
-                Completion Date
+                {isFreeSession ? 'End Date' : 'Completion Date'}
               </label>
               <input
                 type="date"
