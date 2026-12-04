@@ -1104,7 +1104,7 @@ const CourseDetailPageAIML = () => {
             </div>
 
             <div style={{ marginTop: '2rem' }}>
-              <WhatsAppButton label="Enquire on WhatsApp: +91 88102 01221" />
+              <WhatsAppButton label="Enquire on WhatsApp" />
             </div>
           </div>
           <div className="ai-cert-preview">

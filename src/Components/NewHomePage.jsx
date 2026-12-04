@@ -143,7 +143,7 @@ const NewHomePage = () => {
                 Want to learn AI Testing? Reach out to us on WhatsApp for course
                 details, batch schedule and fees.
               </p>
-              <WhatsAppButton label="Enquire on WhatsApp: +91 88102 01221" />
+              <WhatsAppButton label="Enquire on WhatsApp" />
             </div>
           </div>
 
@@ -560,7 +560,7 @@ const NewHomePage = () => {
 
           <div className="footer-bottom">
             <span className="copyright">
-              © 2025 JourneyToAutomation. All rights reserved.
+              © 2026 JourneyToAutomation. All rights reserved.
             </span>
             <div className="footer-legal">
               <a href="#">Terms of Service</a>
