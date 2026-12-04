@@ -17,6 +17,11 @@ import heroSlide2 from '../assets/slide-img5.jpg';
 import heroSlide3 from '../assets/slide-img4.jpg';
 import heroSlide4 from '../assets/slide-img6.jpg';
 import { useState, useEffect } from 'react';
+import {
+  WhatsAppButton,
+  WhatsAppFloat,
+  getWhatsAppLink,
+} from './WhatsAppEnquiry';
 
 import {
   FaLinkedin,
@@ -27,12 +32,7 @@ import {
   FaInfoCircle,
   FaTimes,
 } from 'react-icons/fa';
-import {
-  BsPerson,
-  BsFileText,
-  BsArrowRight,
-  BsCameraVideo,
-} from 'react-icons/bs';
+import { BsPerson, BsFileText, BsArrowRight } from 'react-icons/bs';
 
 const CACHE_KEY = 'demo_course_cache';
 const CACHE_TIME = 15 * 60 * 1000; // 15 minutes
@@ -45,7 +45,11 @@ const NewHomePage = () => {
   const [activeFilter, setActiveFilter] = useState('View All Courses');
   const [showDevOpsPopup, setShowDevOpsPopup] = useState(false);
   const [showRegisterModal, setShowRegisterModal] = useState(false);
-  const [registerForm, setRegisterForm] = useState({ name: '', session: '', email: '' });
+  const [registerForm, setRegisterForm] = useState({
+    name: '',
+    session: '',
+    email: '',
+  });
 
   const { data } = useSWR('/courses?course_id=HOMEPAGE-2026', fetcher, {
     dedupingInterval: 300000, // 5 min: same request won't be repeated within 5 min
@@ -134,14 +138,12 @@ const NewHomePage = () => {
               <br />
             </h1>
 
-            <div className="info-cards">
-              <div className="info-card">
-                <BsCameraVideo className="info-icon zoom-icon" />
-                <div className="info-text">
-                  <span className="info-label">Online Platform</span>
-                  <span className="info-value">Zoom</span>
-                </div>
-              </div>
+            <div className="hero-whatsapp-cta">
+              <p className="hero-whatsapp-note">
+                Want to learn AI Testing? Reach out to us on WhatsApp for course
+                details, batch schedule and fees.
+              </p>
+              <WhatsAppButton label="Enquire on WhatsApp: +91 88102 01221" />
             </div>
           </div>
 
@@ -230,21 +232,17 @@ const NewHomePage = () => {
           </div>
 
           <div className="course-filters">
-            {[
-              'View All Courses',
-              'Selenium',
-              'Playwright',
-              'AI Testing',
-              'DevOps',
-            ].map((filter) => (
-              <button
-                key={filter}
-                className={`filter-btn ${activeFilter === filter ? 'active' : ''}`}
-                onClick={() => setActiveFilter(filter)}
-              >
-                {filter}
-              </button>
-            ))}
+            {['View All Courses', 'Playwright', 'AI Testing', 'DevOps'].map(
+              (filter) => (
+                <button
+                  key={filter}
+                  className={`filter-btn ${activeFilter === filter ? 'active' : ''}`}
+                  onClick={() => setActiveFilter(filter)}
+                >
+                  {filter}
+                </button>
+              )
+            )}
           </div>
 
           <div className="courses-grid">
@@ -478,14 +476,9 @@ const NewHomePage = () => {
             </div>
             <button
               className="cta-button"
-              onClick={() =>
-                window.open(
-                  'https://zoom.us/meeting/register/oaxXeZmNR6K6_PNND2tT6w',
-                  '_blank'
-                )
-              }
+              onClick={() => window.open(getWhatsAppLink(), '_blank')}
             >
-              Get Started Now →
+              Enquire on WhatsApp →
             </button>
           </div>
         </div>
@@ -577,15 +570,28 @@ const NewHomePage = () => {
         </div>
       </footer>
 
+      <WhatsAppFloat />
+
       {/* Register Modal */}
       {showRegisterModal && (
-        <div className="popup-overlay" onClick={() => setShowRegisterModal(false)}>
-          <div className="popup-content register-modal" onClick={(e) => e.stopPropagation()}>
-            <button className="popup-close" onClick={() => setShowRegisterModal(false)}>
+        <div
+          className="popup-overlay"
+          onClick={() => setShowRegisterModal(false)}
+        >
+          <div
+            className="popup-content register-modal"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              className="popup-close"
+              onClick={() => setShowRegisterModal(false)}
+            >
               <FaTimes />
             </button>
             <h2 className="register-modal-title">Register for Demo Session</h2>
-            <p className="register-modal-subtitle">Playwright with TypeScript</p>
+            <p className="register-modal-subtitle">
+              Playwright with TypeScript
+            </p>
             <form
               className="register-modal-form"
               onSubmit={(e) => {
@@ -596,7 +602,10 @@ const NewHomePage = () => {
                     : 'Friday at 5:30 AM IST to 6:30 AM IST';
                 const message = `Hi Hemant, I am interested in attending your Playwright with TypeScript demo session on ${sessionLabel}.\nMy name is ${registerForm.name}.\nMy email address is ${registerForm.email}.`;
                 const encoded = encodeURIComponent(message);
-                window.open(`https://wa.me/918810201221?text=${encoded}`, '_blank');
+                window.open(
+                  `https://wa.me/918810201221?text=${encoded}`,
+                  '_blank'
+                );
                 setShowRegisterModal(false);
                 setRegisterForm({ name: '', session: '', email: '' });
               }}
@@ -608,7 +617,9 @@ const NewHomePage = () => {
                   placeholder="Enter your name"
                   value={registerForm.name}
                   required
-                  onChange={(e) => setRegisterForm({ ...registerForm, name: e.target.value })}
+                  onChange={(e) =>
+                    setRegisterForm({ ...registerForm, name: e.target.value })
+                  }
                 />
               </div>
               <div className="register-field">
@@ -616,11 +627,22 @@ const NewHomePage = () => {
                 <select
                   value={registerForm.session}
                   required
-                  onChange={(e) => setRegisterForm({ ...registerForm, session: e.target.value })}
+                  onChange={(e) =>
+                    setRegisterForm({
+                      ...registerForm,
+                      session: e.target.value,
+                    })
+                  }
                 >
-                  <option value="" disabled>Select a session</option>
-                  <option value="thursday">Thursday — 8:00 PM to 9:00 PM IST</option>
-                  <option value="friday">Friday — 5:30 AM to 6:30 AM IST</option>
+                  <option value="" disabled>
+                    Select a session
+                  </option>
+                  <option value="thursday">
+                    Thursday — 8:00 PM to 9:00 PM IST
+                  </option>
+                  <option value="friday">
+                    Friday — 5:30 AM to 6:30 AM IST
+                  </option>
                 </select>
               </div>
               <div className="register-field">
@@ -630,10 +652,15 @@ const NewHomePage = () => {
                   placeholder="Enter your email"
                   value={registerForm.email}
                   required
-                  onChange={(e) => setRegisterForm({ ...registerForm, email: e.target.value })}
+                  onChange={(e) =>
+                    setRegisterForm({ ...registerForm, email: e.target.value })
+                  }
                 />
               </div>
-              <button type="submit" className="register-btn register-modal-submit">
+              <button
+                type="submit"
+                className="register-btn register-modal-submit"
+              >
                 Register via WhatsApp
               </button>
             </form>
@@ -674,7 +701,21 @@ const NewHomePage = () => {
 
 const courses = [
   {
+    title: 'AI & ML Testing Professional Course',
+    rating: 4.9,
+    reviews: 20,
+    students: '0',
+    lessons: 25,
+    price: 'Contact Us',
+    image: courseImageAIML,
+    category: 'AI Testing',
+    description:
+      'Phase 1 — Foundations. Master LLM evaluation, red teaming, observability, and AI test pipelines using PromptFoo, DeepEval, Giskard, LangSmith & more.',
+    link: '/courseAIMLTesting-phase1-and-phase2',
+  },
+  {
     title: 'Java and Selenium',
+    hidden: true,
     rating: 4.7,
     reviews: 107,
     students: '190',
@@ -742,19 +783,6 @@ const courses = [
     description:
       'Master AI-assisted testing — prompt engineering, AI-generated tests, automation scripting, MCP, and building your own QA agents.',
     link: '/courseAIPowered',
-  },
-  {
-    title: 'AI & ML Testing Professional Course',
-    rating: 4.9,
-    reviews: 20,
-    students: '0',
-    lessons: 25,
-    price: 'Contact Us',
-    image: courseImageAIML,
-    category: 'AI Testing',
-    description:
-      'Phase 1 — Foundations. Master LLM evaluation, red teaming, observability, and AI test pipelines using PromptFoo, DeepEval, Giskard, LangSmith & more.',
-    link: '/courseAIMLTesting-phase1-and-phase2',
   },
 ];
 

@@ -15,11 +15,30 @@ import {
 import './CourseDetailPageAI.css';
 import certImage from '../../assets/certificate.png';
 import previewImage from '../../assets/AiTest.webp';
+import {
+  WhatsAppButton,
+  WhatsAppFloat,
+} from '../../Components/WhatsAppEnquiry';
 
 const CourseDetailPageAIML = () => {
   const [expandedChapters, setExpandedChapters] = useState([
-    0, 1, 2, 3, 4, 5, 6, 7,
-    'p2-0', 'p2-1', 'p2-2', 'p2-3', 'p2-4', 'p2-5', 'p2-6', 'p2-7', 'p2-8',
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    'p2-0',
+    'p2-1',
+    'p2-2',
+    'p2-3',
+    'p2-4',
+    'p2-5',
+    'p2-6',
+    'p2-7',
+    'p2-8',
   ]);
   const [activePhase, setActivePhase] = useState(1);
 
@@ -30,7 +49,7 @@ const CourseDetailPageAIML = () => {
   };
 
   const whatYouWillLearn = [
-    'AI/ML Fundamentals: Understand how AI works from a tester\'s perspective — tokens, embeddings, temperature, and non-determinism.',
+    "AI/ML Fundamentals: Understand how AI works from a tester's perspective — tokens, embeddings, temperature, and non-determinism.",
     'Prompt Engineering & Testing: Write effective prompts and systematically test where they break with edge cases and adversarial inputs.',
     'LLM Evaluation Tools: Master PromptFoo, DeepEval, and Giskard to write assertion-based eval suites and run model comparisons.',
     'Hallucination Detection: Build automated hallucination test suites using factual grounding checks and cross-reference validation.',
@@ -43,14 +62,47 @@ const CourseDetailPageAIML = () => {
   ];
 
   const toolsData = [
-    { category: 'LLM Evaluation & Testing', tools: 'PromptFoo, DeepEval, Ragas', action: 'Compare models, write assertions, automate eval suites' },
-    { category: 'Security & Red Teaming', tools: 'PromptFoo Red Teaming, Giskard', action: 'Prompt injection, jailbreak, data leakage testing' },
-    { category: 'Observability & Tracing', tools: 'LangFuse, LangSmith, Arize Phoenix', action: 'Trace LLM calls, monitor quality, detect drift' },
-    { category: 'LLM Frameworks', tools: 'LangChain, LangGraph', action: 'Build and test AI chains and agents' },
-    { category: 'Vector Databases', tools: 'ChromaDB, Qdrant', action: 'Store and query embeddings for RAG testing' },
-    { category: 'API & Automation', tools: 'Postman, Playwright, Python requests', action: 'Test LLM APIs and chatbot UIs end-to-end' },
-    { category: 'Guardrails', tools: 'Guardrails AI, NeMo Guardrails', action: 'Output validation, safety filters, structured output enforcement' },
-    { category: 'CI/CD', tools: 'GitHub Actions, PromptFoo CI', action: 'Automated eval on every PR/deployment' },
+    {
+      category: 'LLM Evaluation & Testing',
+      tools: 'PromptFoo, DeepEval, Ragas',
+      action: 'Compare models, write assertions, automate eval suites',
+    },
+    {
+      category: 'Security & Red Teaming',
+      tools: 'PromptFoo Red Teaming, Giskard',
+      action: 'Prompt injection, jailbreak, data leakage testing',
+    },
+    {
+      category: 'Observability & Tracing',
+      tools: 'LangFuse, LangSmith, Arize Phoenix',
+      action: 'Trace LLM calls, monitor quality, detect drift',
+    },
+    {
+      category: 'LLM Frameworks',
+      tools: 'LangChain, LangGraph',
+      action: 'Build and test AI chains and agents',
+    },
+    {
+      category: 'Vector Databases',
+      tools: 'ChromaDB, Qdrant',
+      action: 'Store and query embeddings for RAG testing',
+    },
+    {
+      category: 'API & Automation',
+      tools: 'Postman, Playwright, Python requests',
+      action: 'Test LLM APIs and chatbot UIs end-to-end',
+    },
+    {
+      category: 'Guardrails',
+      tools: 'Guardrails AI, NeMo Guardrails',
+      action:
+        'Output validation, safety filters, structured output enforcement',
+    },
+    {
+      category: 'CI/CD',
+      tools: 'GitHub Actions, PromptFoo CI',
+      action: 'Automated eval on every PR/deployment',
+    },
   ];
 
   const courseContent = [
@@ -59,7 +111,7 @@ const CourseDetailPageAIML = () => {
       desc: 'Week 1 · 3 Sessions',
       sections: [
         {
-          title: 'Session 1: What is AI/ML — The Tester\'s Perspective',
+          title: "Session 1: What is AI/ML — The Tester's Perspective",
           items: [
             'Explore ChatGPT, Claude, Gemini — observe how the same prompt gives different outputs.',
             'Discuss: where does testing fit in AI? Non-determinism as the fundamental challenge.',
@@ -67,7 +119,8 @@ const CourseDetailPageAIML = () => {
           ],
         },
         {
-          title: 'Session 2: How LLMs Actually Work — Tokens, Probabilities & Temperature',
+          title:
+            'Session 2: How LLMs Actually Work — Tokens, Probabilities & Temperature',
           items: [
             'Experiment with temperature settings (0 to 1) in OpenAI Playground.',
             'See how the same prompt at different temperatures produces different outputs.',
@@ -75,7 +128,8 @@ const CourseDetailPageAIML = () => {
           ],
         },
         {
-          title: 'Session 3: AI Application Architectures — What You\'ll Be Testing',
+          title:
+            "Session 3: AI Application Architectures — What You'll Be Testing",
           items: [
             'Map a real AI product (e.g., customer support chatbot) into components: prompt → model → output → guardrails → user.',
             'Identify test points at each layer.',
@@ -89,7 +143,8 @@ const CourseDetailPageAIML = () => {
       desc: 'Week 2 · 3 Sessions',
       sections: [
         {
-          title: 'Session 4: Prompt Engineering Fundamentals — Writing Effective Prompts',
+          title:
+            'Session 4: Prompt Engineering Fundamentals — Writing Effective Prompts',
           items: [
             'Write 10 different prompts for the same task and compare outputs.',
             'System prompts, user prompts, few-shot examples, chain-of-thought prompting.',
@@ -127,7 +182,8 @@ const CourseDetailPageAIML = () => {
           ],
         },
         {
-          title: 'Session 8: PromptFoo Advanced — Assertions, LLM-as-Judge & Model Comparison',
+          title:
+            'Session 8: PromptFoo Advanced — Assertions, LLM-as-Judge & Model Comparison',
           items: [
             'Write advanced assertions: contains, regex, llm-rubric, semantic similarity.',
             'Compare GPT-4o vs GPT-4o-mini vs Gemini. Analyze cost vs quality trade-offs.',
@@ -142,7 +198,8 @@ const CourseDetailPageAIML = () => {
           ],
         },
         {
-          title: 'Session 10: Hallucination Detection — Techniques & Automation',
+          title:
+            'Session 10: Hallucination Detection — Techniques & Automation',
           items: [
             'Build a hallucination test suite: factual accuracy tests, grounding checks, cross-reference validation.',
             'Compare SelfCheckGPT approach vs tool-based detection.',
@@ -173,7 +230,8 @@ const CourseDetailPageAIML = () => {
           ],
         },
         {
-          title: 'Session 13: LLM API Testing — OpenAI, Anthropic, Gemini Endpoints',
+          title:
+            'Session 13: LLM API Testing — OpenAI, Anthropic, Gemini Endpoints',
           items: [
             'Test LLM APIs using Postman and Python requests: send prompts, validate responses.',
             'Test error handling, rate limits, timeout behavior.',
@@ -219,10 +277,11 @@ const CourseDetailPageAIML = () => {
       desc: 'Week 7 · 3 Sessions',
       sections: [
         {
-          title: 'Session 17: OWASP Top 10 for LLMs — Understanding AI Vulnerabilities',
+          title:
+            'Session 17: OWASP Top 10 for LLMs — Understanding AI Vulnerabilities',
           items: [
             'Walk through all 10 OWASP LLM risks with real-world examples.',
-            'For each risk, identify: what it looks like, who\'s affected, and how to test for it.',
+            "For each risk, identify: what it looks like, who's affected, and how to test for it.",
             'Prompt injection attacks — direct injection, indirect injection, multi-turn attacks.',
           ],
         },
@@ -230,7 +289,7 @@ const CourseDetailPageAIML = () => {
           title: 'Session 18: Red Teaming with PromptFoo & Giskard',
           items: [
             'Run PromptFoo red teaming (npx promptfoo redteam run) on a chatbot.',
-            'Run Giskard\'s 40+ automated attack probes. Compare results.',
+            "Run Giskard's 40+ automated attack probes. Compare results.",
             'Map findings to OWASP Top 10. Jailbreaking techniques — DAN, role-playing exploits, encoding attacks.',
           ],
         },
@@ -283,7 +342,7 @@ const CourseDetailPageAIML = () => {
           items: [
             'Build a customer support RAG chatbot using LangChain + ChromaDB.',
             'Load company FAQ documents. Deploy as an API.',
-            'This is the application you\'ll test throughout the capstone.',
+            "This is the application you'll test throughout the capstone.",
           ],
         },
         {
@@ -303,7 +362,8 @@ const CourseDetailPageAIML = () => {
           ],
         },
         {
-          title: 'Session 26: AI Testing Career Kit — Resume, Portfolio & Interviews',
+          title:
+            'Session 26: AI Testing Career Kit — Resume, Portfolio & Interviews',
           items: [
             'Build your AI testing resume: highlight capstone project, tools mastery, and metrics.',
             'Optimize LinkedIn profile for AI testing roles.',
@@ -324,14 +384,47 @@ const CourseDetailPageAIML = () => {
   ];
 
   const phase2ToolsData = [
-    { category: 'Advanced RAG Evaluation', tools: 'Ragas (advanced), DeepEval RAG metrics, Giskard RAGET', action: 'Advanced retrieval testing, chunking analysis, multi-doc reasoning' },
-    { category: 'Vector Databases', tools: 'ChromaDB, Qdrant, Pinecone', action: 'Store embeddings, test retrieval quality, benchmark search' },
-    { category: 'Synthetic Data', tools: 'DSPy, Giskard RAGET', action: 'Auto-generate test datasets from knowledge bases' },
-    { category: 'Multi-Modal', tools: 'GPT-4V, Claude Vision, Gemini Vision', action: 'Test image understanding, document parsing, OCR accuracy' },
-    { category: 'Agent Frameworks', tools: 'LangGraph, CrewAI, AutoGen', action: 'Test multi-agent systems, tool-calling agents' },
-    { category: 'Observability', tools: 'Arize Phoenix, LangFuse, Weights & Biases Weave', action: 'Production monitoring, drift detection, A/B testing' },
-    { category: 'Performance', tools: 'Locust, custom benchmarks', action: 'Load testing LLM endpoints, throughput analysis' },
-    { category: 'CI/CD', tools: 'GitHub Actions, GitLab CI, PromptFoo CI', action: 'Automated eval gates, quality thresholds, deployment checks' },
+    {
+      category: 'Advanced RAG Evaluation',
+      tools: 'Ragas (advanced), DeepEval RAG metrics, Giskard RAGET',
+      action:
+        'Advanced retrieval testing, chunking analysis, multi-doc reasoning',
+    },
+    {
+      category: 'Vector Databases',
+      tools: 'ChromaDB, Qdrant, Pinecone',
+      action: 'Store embeddings, test retrieval quality, benchmark search',
+    },
+    {
+      category: 'Synthetic Data',
+      tools: 'DSPy, Giskard RAGET',
+      action: 'Auto-generate test datasets from knowledge bases',
+    },
+    {
+      category: 'Multi-Modal',
+      tools: 'GPT-4V, Claude Vision, Gemini Vision',
+      action: 'Test image understanding, document parsing, OCR accuracy',
+    },
+    {
+      category: 'Agent Frameworks',
+      tools: 'LangGraph, CrewAI, AutoGen',
+      action: 'Test multi-agent systems, tool-calling agents',
+    },
+    {
+      category: 'Observability',
+      tools: 'Arize Phoenix, LangFuse, Weights & Biases Weave',
+      action: 'Production monitoring, drift detection, A/B testing',
+    },
+    {
+      category: 'Performance',
+      tools: 'Locust, custom benchmarks',
+      action: 'Load testing LLM endpoints, throughput analysis',
+    },
+    {
+      category: 'CI/CD',
+      tools: 'GitHub Actions, GitLab CI, PromptFoo CI',
+      action: 'Automated eval gates, quality thresholds, deployment checks',
+    },
   ];
 
   const phase2Content = [
@@ -340,7 +433,8 @@ const CourseDetailPageAIML = () => {
       desc: 'Weeks 1–2 · 3 Sessions',
       sections: [
         {
-          title: 'Session 1: Advanced RAG Failure Modes — Breaking RAG Systems Systematically',
+          title:
+            'Session 1: Advanced RAG Failure Modes — Breaking RAG Systems Systematically',
           items: [
             'Test advanced failure scenarios: contradictory documents in the knowledge base, near-duplicate docs confusing retrieval.',
             'Multi-hop questions requiring info from 3+ documents, time-sensitive queries with outdated docs, cross-language retrieval.',
@@ -358,7 +452,8 @@ const CourseDetailPageAIML = () => {
           ],
         },
         {
-          title: 'Session 3: RAG Test Automation at Scale — Synthetic Data & Regression',
+          title:
+            'Session 3: RAG Test Automation at Scale — Synthetic Data & Regression',
           items: [
             'Use Giskard RAGET to auto-generate 200+ test questions from knowledge base with difficulty categories.',
             'Build regression suite that runs on every knowledge base update.',
@@ -381,7 +476,8 @@ const CourseDetailPageAIML = () => {
           ],
         },
         {
-          title: 'Session 5: Vector DB Testing — Quality, Performance & Edge Cases',
+          title:
+            'Session 5: Vector DB Testing — Quality, Performance & Edge Cases',
           items: [
             'Test retrieval accuracy at scale: near-duplicate documents, contradictory documents, multi-language documents, empty collections.',
             'Load test: how many queries/second before quality degrades. Test index rebuild impact.',
@@ -403,10 +499,11 @@ const CourseDetailPageAIML = () => {
           ],
         },
         {
-          title: 'Session 7: Virtual Assistant Testing — Intent, Fallback & Handoff',
+          title:
+            'Session 7: Virtual Assistant Testing — Intent, Fallback & Handoff',
           items: [
             'Test intent classification accuracy: does the chatbot understand what the user wants?',
-            'Test fallback behavior: what happens when the chatbot doesn\'t understand? Test handoff to human agent.',
+            "Test fallback behavior: what happens when the chatbot doesn't understand? Test handoff to human agent.",
             'Test multi-modal input (text + image). Key concepts: graceful degradation, conversation completeness, emotional intelligence testing.',
           ],
         },
@@ -417,7 +514,8 @@ const CourseDetailPageAIML = () => {
       desc: 'Week 5 · 3 Sessions',
       sections: [
         {
-          title: 'Session 8: Agent Architecture — Understanding What You\'re Testing',
+          title:
+            "Session 8: Agent Architecture — Understanding What You're Testing",
           items: [
             'Build a LangGraph agent that can: search the web, query a database, perform calculations, and send emails.',
             'Map the decision tree. Identify test points: tool selection, parameter passing, output handling, error recovery.',
@@ -425,7 +523,8 @@ const CourseDetailPageAIML = () => {
           ],
         },
         {
-          title: 'Session 9: Agent Decision Testing — Did It Choose the Right Action?',
+          title:
+            'Session 9: Agent Decision Testing — Did It Choose the Right Action?',
           items: [
             'Test agent tool selection: given 5 available tools, does the agent pick the right one for each query?',
             'Test parameter accuracy, loop detection (does the agent get stuck?), and error recovery when a tool fails.',
@@ -447,7 +546,8 @@ const CourseDetailPageAIML = () => {
       desc: 'Week 6 · 2 Sessions',
       sections: [
         {
-          title: 'Session 11: Multi-Modal Testing — Vision, Document & Image AI',
+          title:
+            'Session 11: Multi-Modal Testing — Vision, Document & Image AI',
           items: [
             'Test GPT-4V and Claude Vision on: image understanding accuracy, OCR quality, chart reading, document parsing, handwriting recognition.',
             'Build eval suite for a document processing pipeline. Test field extraction from invoices and medical reports.',
@@ -455,7 +555,8 @@ const CourseDetailPageAIML = () => {
           ],
         },
         {
-          title: 'Session 12: Fine-Tuned Model Testing — Validation & Regression',
+          title:
+            'Session 12: Fine-Tuned Model Testing — Validation & Regression',
           items: [
             'Take a fine-tuned model and test: did fine-tuning improve performance on the target task?',
             'Test for catastrophic forgetting — did it lose general capabilities? Build a validation suite: target domain tests + general capability tests.',
@@ -469,7 +570,8 @@ const CourseDetailPageAIML = () => {
       desc: 'Week 6 (continued) · 1 Session',
       sections: [
         {
-          title: 'Session 13: Synthetic Test Data Generation — DSPy & Giskard RAGET',
+          title:
+            'Session 13: Synthetic Test Data Generation — DSPy & Giskard RAGET',
           items: [
             'Use DSPy to programmatically optimize prompts and generate synthetic Q&A pairs from documents.',
             'Use Giskard RAGET to auto-generate test questions from knowledge bases.',
@@ -484,7 +586,8 @@ const CourseDetailPageAIML = () => {
       desc: 'Week 7 · 2 Sessions',
       sections: [
         {
-          title: 'Session 14: Production Observability — Arize Phoenix & LangFuse Deep Dive',
+          title:
+            'Session 14: Production Observability — Arize Phoenix & LangFuse Deep Dive',
           items: [
             'Set up full production monitoring: instrument a RAG app with LangFuse traces. Set up Arize Phoenix for eval-in-production.',
             'Build alerts for: hallucination rate spike, faithfulness drop below threshold, cost anomaly, latency P95 exceeding SLA.',
@@ -528,7 +631,8 @@ const CourseDetailPageAIML = () => {
       desc: 'Week 8 · 4 Sessions',
       sections: [
         {
-          title: 'Session 18: Project Setup — Build a Production RAG Application',
+          title:
+            'Session 18: Project Setup — Build a Production RAG Application',
           items: [
             'Build a multi-source RAG application: company knowledge base + product documentation + FAQ database.',
             'Add an AI agent layer: the chatbot can search docs, check order status (mock API), and escalate to human.',
@@ -544,7 +648,8 @@ const CourseDetailPageAIML = () => {
           ],
         },
         {
-          title: 'Session 20: Project Phase 2 — Production Pipeline & Monitoring',
+          title:
+            'Session 20: Project Phase 2 — Production Pipeline & Monitoring',
           items: [
             'Set up CI/CD pipeline: PromptFoo eval runs on every PR with quality gates.',
             'Deploy LangFuse for production tracing. Set up Arize Phoenix for continuous evaluation.',
@@ -579,8 +684,14 @@ const CourseDetailPageAIML = () => {
       <section className="ai-hero-section">
         <div className="ai-container">
           <div className="ai-hero-content">
-            <span className="ai-badge">{activePhase === 1 ? 'Phase 1 / Phase 2 — Foundations' : 'Phase 2 — Mastery'}</span>
-            <h1 className="ai-hero-title">AI & ML Testing Professional Course</h1>
+            <span className="ai-badge">
+              {activePhase === 1
+                ? 'Phase 1 / Phase 2 — Foundations'
+                : 'Phase 2 — Mastery'}
+            </span>
+            <h1 className="ai-hero-title">
+              AI & ML Testing Professional Course
+            </h1>
             <p className="ai-hero-subtitle">
               {activePhase === 1
                 ? 'Built specifically for QA Engineers, SDETs & Test Leads. No Machine Learning background required. Master 10+ industry tools and build a portfolio of 6 AI testing projects you can show in interviews.'
@@ -590,31 +701,57 @@ const CourseDetailPageAIML = () => {
             <div className="ai-stats-row">
               <div className="ai-stat-item">
                 <FaCalendarAlt className="ai-stat-icon" />
-                <span className="ai-stat-value">{activePhase === 1 ? '10' : '8'}</span>
+                <span className="ai-stat-value">
+                  {activePhase === 1 ? '10' : '8'}
+                </span>
                 <span className="ai-stat-label">Weeks</span>
               </div>
               <div className="ai-stat-item">
                 <FaVideo className="ai-stat-icon" />
-                <span className="ai-stat-value">{activePhase === 1 ? '26' : '21'}</span>
+                <span className="ai-stat-value">
+                  {activePhase === 1 ? '26' : '21'}
+                </span>
                 <span className="ai-stat-label">Sessions</span>
               </div>
               <div className="ai-stat-item">
                 <FaProjectDiagram className="ai-stat-icon" />
-                <span className="ai-stat-value">{activePhase === 1 ? '6' : '12'}</span>
+                <span className="ai-stat-value">
+                  {activePhase === 1 ? '6' : '12'}
+                </span>
                 <span className="ai-stat-label">Projects</span>
               </div>
               <div className="ai-stat-item">
                 <FaLaptopCode className="ai-stat-icon" />
-                <span className="ai-stat-value">{activePhase === 1 ? '8' : '9'}</span>
+                <span className="ai-stat-value">
+                  {activePhase === 1 ? '8' : '9'}
+                </span>
                 <span className="ai-stat-label">Modules</span>
               </div>
               <div className="ai-stat-item">
                 <FaTools className="ai-stat-icon" />
-                <span className="ai-stat-value">{activePhase === 1 ? '10+' : '15+'}</span>
+                <span className="ai-stat-value">
+                  {activePhase === 1 ? '10+' : '15+'}
+                </span>
                 <span className="ai-stat-label">Tools</span>
               </div>
             </div>
 
+            <div
+              className="ai-hero-actions"
+              style={{ marginTop: '2rem', flexWrap: 'wrap' }}
+            >
+              <button
+                className="ai-btn-primary"
+                onClick={() =>
+                  document
+                    .getElementById('syllabus')
+                    ?.scrollIntoView({ behavior: 'smooth' })
+                }
+              >
+                View Syllabus
+              </button>
+              <WhatsAppButton label="Enquire on WhatsApp" />
+            </div>
           </div>
 
           <div className="ai-hero-media">
@@ -625,6 +762,119 @@ const CourseDetailPageAIML = () => {
                 className="ai-preview-img"
               />
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Course Content Accordion */}
+      <section className="ai-content-section" id="syllabus">
+        <div className="ai-container">
+          <h2 className="ai-section-title">Course Content</h2>
+          <div
+            style={{
+              display: 'flex',
+              justifyContent: 'center',
+              gap: '0.75rem',
+              flexWrap: 'wrap',
+              marginBottom: '2rem',
+            }}
+          >
+            <button
+              onClick={() => setActivePhase(1)}
+              style={{
+                padding: '0.55rem 1.6rem',
+                borderRadius: '2rem',
+                border: activePhase === 1 ? 'none' : '1px solid #334155',
+                background:
+                  activePhase === 1
+                    ? 'linear-gradient(135deg, #3b82f6, #1d4ed8)'
+                    : 'transparent',
+                color: activePhase === 1 ? '#fff' : '#94a3b8',
+                fontWeight: 700,
+                fontSize: '0.9rem',
+                cursor: 'pointer',
+                transition: 'all 0.2s',
+              }}
+            >
+              Phase 1 — Foundations
+            </button>
+            <button
+              onClick={() => setActivePhase(2)}
+              style={{
+                padding: '0.55rem 1.6rem',
+                borderRadius: '2rem',
+                border: activePhase === 2 ? 'none' : '1px solid #334155',
+                background:
+                  activePhase === 2
+                    ? 'linear-gradient(135deg, #3b82f6, #1d4ed8)'
+                    : 'transparent',
+                color: activePhase === 2 ? '#fff' : '#94a3b8',
+                fontWeight: 700,
+                fontSize: '0.9rem',
+                cursor: 'pointer',
+                transition: 'all 0.2s',
+              }}
+            >
+              Phase 2 — Mastery
+            </button>
+          </div>
+          <div className="ai-accordion">
+            {(activePhase === 1 ? courseContent : phase2Content).map(
+              (module, index) => {
+                const key = activePhase === 1 ? index : `p2-${index}`;
+                return (
+                  <div className="ai-accordion-item" key={key}>
+                    <div
+                      className="ai-accordion-header"
+                      onClick={() => toggleChapter(key)}
+                    >
+                      <span className="ai-chapter-num">
+                        {String(index + 1).padStart(2, '0')}
+                      </span>
+                      <div className="ai-chapter-info">
+                        <h3 className="ai-chapter-title">{module.title}</h3>
+                        <p className="ai-chapter-desc">{module.desc}</p>
+                      </div>
+                      <div className="ai-chapter-meta">
+                        {expandedChapters.includes(key) ? (
+                          <FaChevronUp
+                            style={{ marginLeft: '1rem', color: '#94a3b8' }}
+                          />
+                        ) : (
+                          <FaChevronDown
+                            style={{ marginLeft: '1rem', color: '#94a3b8' }}
+                          />
+                        )}
+                      </div>
+                    </div>
+
+                    {expandedChapters.includes(key) && (
+                      <div className="ai-lesson-list">
+                        {module.sections.map((section, sIdx) => (
+                          <div key={sIdx} className="ai-syllabus-section">
+                            <h4>{section.title}</h4>
+                            <ul>
+                              {section.items.map((item, iIdx) => (
+                                <li key={iIdx}>
+                                  {item.includes(':') ? (
+                                    <span>
+                                      <strong>{item.split(':')[0]}:</strong>
+                                      {item.substring(item.indexOf(':') + 1)}
+                                    </span>
+                                  ) : (
+                                    item
+                                  )}
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                );
+              }
+            )}
           </div>
         </div>
       </section>
@@ -653,117 +903,107 @@ const CourseDetailPageAIML = () => {
         <div className="ai-container">
           <h2 className="ai-section-title">Tools You'll Master</h2>
           <div style={{ overflowX: 'auto' }}>
-            <table style={{ width: '100%', borderCollapse: 'collapse', marginTop: '1.5rem' }}>
+            <table
+              style={{
+                width: '100%',
+                borderCollapse: 'collapse',
+                marginTop: '1.5rem',
+              }}
+            >
               <thead>
                 <tr style={{ background: '#1e293b' }}>
-                  <th style={{ padding: '0.85rem 1rem', textAlign: 'left', color: '#60a5fa', fontWeight: 700, fontSize: '0.8rem', textTransform: 'uppercase', letterSpacing: '0.08em', border: '1px solid #334155', background: '#1e293b' }}>Category</th>
-                  <th style={{ padding: '0.85rem 1rem', textAlign: 'left', color: '#60a5fa', fontWeight: 700, fontSize: '0.8rem', textTransform: 'uppercase', letterSpacing: '0.08em', border: '1px solid #334155', background: '#1e293b' }}>Tools</th>
-                  <th style={{ padding: '0.85rem 1rem', textAlign: 'left', color: '#60a5fa', fontWeight: 700, fontSize: '0.8rem', textTransform: 'uppercase', letterSpacing: '0.08em', border: '1px solid #334155', background: '#1e293b' }}>What You'll Do</th>
+                  <th
+                    style={{
+                      padding: '0.85rem 1rem',
+                      textAlign: 'left',
+                      color: '#60a5fa',
+                      fontWeight: 700,
+                      fontSize: '0.8rem',
+                      textTransform: 'uppercase',
+                      letterSpacing: '0.08em',
+                      border: '1px solid #334155',
+                      background: '#1e293b',
+                    }}
+                  >
+                    Category
+                  </th>
+                  <th
+                    style={{
+                      padding: '0.85rem 1rem',
+                      textAlign: 'left',
+                      color: '#60a5fa',
+                      fontWeight: 700,
+                      fontSize: '0.8rem',
+                      textTransform: 'uppercase',
+                      letterSpacing: '0.08em',
+                      border: '1px solid #334155',
+                      background: '#1e293b',
+                    }}
+                  >
+                    Tools
+                  </th>
+                  <th
+                    style={{
+                      padding: '0.85rem 1rem',
+                      textAlign: 'left',
+                      color: '#60a5fa',
+                      fontWeight: 700,
+                      fontSize: '0.8rem',
+                      textTransform: 'uppercase',
+                      letterSpacing: '0.08em',
+                      border: '1px solid #334155',
+                      background: '#1e293b',
+                    }}
+                  >
+                    What You'll Do
+                  </th>
                 </tr>
               </thead>
               <tbody>
-                {(activePhase === 1 ? toolsData : phase2ToolsData).map((row, idx) => (
-                  <tr key={idx} style={{ background: idx % 2 === 0 ? '#111827' : '#0f172a' }}>
-                    <td style={{ padding: '0.85rem 1rem', color: '#60a5fa', fontWeight: 600, border: '1px solid #1e293b', fontSize: '0.9rem' }}>{row.category}</td>
-                    <td style={{ padding: '0.85rem 1rem', color: '#e2e8f0', border: '1px solid #1e293b', fontSize: '0.9rem' }}>{row.tools}</td>
-                    <td style={{ padding: '0.85rem 1rem', color: '#94a3b8', border: '1px solid #1e293b', fontSize: '0.9rem' }}>{row.action}</td>
-                  </tr>
-                ))}
+                {(activePhase === 1 ? toolsData : phase2ToolsData).map(
+                  (row, idx) => (
+                    <tr
+                      key={idx}
+                      style={{
+                        background: idx % 2 === 0 ? '#111827' : '#0f172a',
+                      }}
+                    >
+                      <td
+                        style={{
+                          padding: '0.85rem 1rem',
+                          color: '#60a5fa',
+                          fontWeight: 600,
+                          border: '1px solid #1e293b',
+                          fontSize: '0.9rem',
+                        }}
+                      >
+                        {row.category}
+                      </td>
+                      <td
+                        style={{
+                          padding: '0.85rem 1rem',
+                          color: '#e2e8f0',
+                          border: '1px solid #1e293b',
+                          fontSize: '0.9rem',
+                        }}
+                      >
+                        {row.tools}
+                      </td>
+                      <td
+                        style={{
+                          padding: '0.85rem 1rem',
+                          color: '#94a3b8',
+                          border: '1px solid #1e293b',
+                          fontSize: '0.9rem',
+                        }}
+                      >
+                        {row.action}
+                      </td>
+                    </tr>
+                  )
+                )}
               </tbody>
             </table>
-          </div>
-        </div>
-      </section>
-
-      {/* Course Content Accordion */}
-      <section className="ai-content-section">
-        <div className="ai-container">
-          <h2 className="ai-section-title">Course Content</h2>
-          <div style={{ display: 'flex', justifyContent: 'center', gap: '0.75rem', flexWrap: 'wrap', marginBottom: '2rem' }}>
-            <button
-              onClick={() => setActivePhase(1)}
-              style={{
-                padding: '0.55rem 1.6rem',
-                borderRadius: '2rem',
-                border: activePhase === 1 ? 'none' : '1px solid #334155',
-                background: activePhase === 1 ? 'linear-gradient(135deg, #3b82f6, #1d4ed8)' : 'transparent',
-                color: activePhase === 1 ? '#fff' : '#94a3b8',
-                fontWeight: 700,
-                fontSize: '0.9rem',
-                cursor: 'pointer',
-                transition: 'all 0.2s',
-              }}
-            >
-              Phase 1 — Foundations
-            </button>
-            <button
-              onClick={() => setActivePhase(2)}
-              style={{
-                padding: '0.55rem 1.6rem',
-                borderRadius: '2rem',
-                border: activePhase === 2 ? 'none' : '1px solid #334155',
-                background: activePhase === 2 ? 'linear-gradient(135deg, #3b82f6, #1d4ed8)' : 'transparent',
-                color: activePhase === 2 ? '#fff' : '#94a3b8',
-                fontWeight: 700,
-                fontSize: '0.9rem',
-                cursor: 'pointer',
-                transition: 'all 0.2s',
-              }}
-            >
-              Phase 2 — Mastery
-            </button>
-          </div>
-          <div className="ai-accordion">
-            {(activePhase === 1 ? courseContent : phase2Content).map((module, index) => {
-              const key = activePhase === 1 ? index : `p2-${index}`;
-              return (
-                <div className="ai-accordion-item" key={key}>
-                  <div
-                    className="ai-accordion-header"
-                    onClick={() => toggleChapter(key)}
-                  >
-                    <span className="ai-chapter-num">
-                      {String(index + 1).padStart(2, '0')}
-                    </span>
-                    <div className="ai-chapter-info">
-                      <h3 className="ai-chapter-title">{module.title}</h3>
-                      <p className="ai-chapter-desc">{module.desc}</p>
-                    </div>
-                    <div className="ai-chapter-meta">
-                      {expandedChapters.includes(key) ? (
-                        <FaChevronUp style={{ marginLeft: '1rem', color: '#94a3b8' }} />
-                      ) : (
-                        <FaChevronDown style={{ marginLeft: '1rem', color: '#94a3b8' }} />
-                      )}
-                    </div>
-                  </div>
-
-                  {expandedChapters.includes(key) && (
-                    <div className="ai-lesson-list">
-                      {module.sections.map((section, sIdx) => (
-                        <div key={sIdx} className="ai-syllabus-section">
-                          <h4>{section.title}</h4>
-                          <ul>
-                            {section.items.map((item, iIdx) => (
-                              <li key={iIdx}>
-                                {item.includes(':') ? (
-                                  <span>
-                                    <strong>{item.split(':')[0]}:</strong>
-                                    {item.substring(item.indexOf(':') + 1)}
-                                  </span>
-                                ) : (
-                                  item
-                                )}
-                              </li>
-                            ))}
-                          </ul>
-                        </div>
-                      ))}
-                    </div>
-                  )}
-                </div>
-              );
-            })}
           </div>
         </div>
       </section>
@@ -774,7 +1014,13 @@ const CourseDetailPageAIML = () => {
           <h2 className="ai-section-title">Career Outcomes</h2>
           {activePhase === 1 ? (
             <>
-              <p style={{ color: '#94a3b8', marginBottom: '2rem', textAlign: 'center' }}>
+              <p
+                style={{
+                  color: '#94a3b8',
+                  marginBottom: '2rem',
+                  textAlign: 'center',
+                }}
+              >
                 After completing Phase 1, you'll be qualified for these roles:
               </p>
               <div className="ai-learn-grid">
@@ -790,8 +1036,15 @@ const CourseDetailPageAIML = () => {
             </>
           ) : (
             <>
-              <p style={{ color: '#94a3b8', marginBottom: '2rem', textAlign: 'center' }}>
-                Complete both phases (18 weeks, 47 sessions) and qualify for senior AI testing positions:
+              <p
+                style={{
+                  color: '#94a3b8',
+                  marginBottom: '2rem',
+                  textAlign: 'center',
+                }}
+              >
+                Complete both phases (18 weeks, 47 sessions) and qualify for
+                senior AI testing positions:
               </p>
               <div className="ai-learn-grid">
                 {phase2CareerOutcomes.map((role, index) => (
@@ -819,7 +1072,8 @@ const CourseDetailPageAIML = () => {
               What you'll get
             </h2>
             <p className="ai-intro-text">
-              Earn a Certificate of Completion from QodeBench — Journey to Automation upon completing the course.
+              Earn a Certificate of Completion from QodeBench — Journey to
+              Automation upon completing the course.
             </p>
             <div className="ai-cert-highlights">
               <div className="ai-highlight-item">
@@ -832,7 +1086,10 @@ const CourseDetailPageAIML = () => {
               </div>
               <div className="ai-highlight-item">
                 <FaCheck className="ai-blue-check" />
-                <span>Complete end-to-end AI test pipeline (eval + red teaming + observability + CI/CD)</span>
+                <span>
+                  Complete end-to-end AI test pipeline (eval + red teaming +
+                  observability + CI/CD)
+                </span>
               </div>
               <div className="ai-highlight-item">
                 <FaCheck className="ai-blue-check" />
@@ -840,22 +1097,15 @@ const CourseDetailPageAIML = () => {
               </div>
               <div className="ai-highlight-item">
                 <FaCheck className="ai-blue-check" />
-                <span>AI Testing resume, LinkedIn optimization & interview prep kit</span>
+                <span>
+                  AI Testing resume, LinkedIn optimization & interview prep kit
+                </span>
               </div>
             </div>
 
-            <button
-              className="ai-btn-primary"
-              style={{ marginTop: '2rem' }}
-              onClick={() =>
-                window.open(
-                  'https://zoom.us/meeting/register/oaxXeZmNR6K6_PNND2tT6w',
-                  '_blank'
-                )
-              }
-            >
-              Register Now
-            </button>
+            <div style={{ marginTop: '2rem' }}>
+              <WhatsAppButton label="Enquire on WhatsApp: +91 88102 01221" />
+            </div>
           </div>
           <div className="ai-cert-preview">
             <img
@@ -871,6 +1121,8 @@ const CourseDetailPageAIML = () => {
           </div>
         </div>
       </section>
+
+      <WhatsAppFloat />
     </div>
   );
 };

@@ -1,0 +1,78 @@
+.wa-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.85rem 1.6rem;
+  border-radius: 10px;
+  background: #25d366;
+  color: #fff !important;
+  font-weight: 700;
+  font-size: 1rem;
+  text-decoration: none;
+  box-shadow: 0 6px 18px rgba(37, 211, 102, 0.35);
+  transition:
+    transform 0.2s ease,
+    background 0.2s ease;
+}
+
+.wa-btn:hover {
+  background: #1ebe5b;
+  transform: translateY(-2px);
+}
+
+.wa-btn-icon {
+  font-size: 1.3rem;
+}
+
+.wa-float {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.7rem 1.1rem 0.7rem 0.8rem;
+  border-radius: 999px;
+  background: #25d366;
+  color: #fff !important;
+  text-decoration: none;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+  transition: transform 0.2s ease;
+}
+
+.wa-float:hover {
+  transform: translateY(-3px);
+}
+
+.wa-float-icon {
+  font-size: 2rem;
+}
+
+.wa-float-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.wa-float-text strong {
+  font-size: 0.95rem;
+}
+
+.wa-float-text small {
+  font-size: 0.75rem;
+  opacity: 0.9;
+}
+
+/* On small screens show only the icon */
+@media (max-width: 600px) {
+  .wa-float {
+    padding: 0.75rem;
+    right: 16px;
+    bottom: 16px;
+  }
+
+  .wa-float-text {
+    display: none;
+  }
+}
